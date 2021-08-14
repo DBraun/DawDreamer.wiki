@@ -1,5 +1,8 @@
 # Release Notes
 
+#### 2021-08-14
+* **[Breaking Change]** The Plugin Processor no longer has the method `set_automation(str, np.array)`. It has been changed to `set_automation(int, np.array)`. We can't rely on plugins having unique names, so we must distinguish them by their indices.
+
 #### 2021-05-09
 * Add Faust Processor.
 * Remove JUCE from global namespace.
