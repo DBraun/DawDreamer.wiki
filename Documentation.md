@@ -113,10 +113,10 @@ gain = 1. # gain values only matter when the mode is low_shelf or high_shelf.
 
 filter_processor = engine.make_filter_processor("my_filter", filter_mode, freq, q, gain)
 # FilterProcessor has getters/setters
-reverb_processor.mode = filter_mode
-reverb_processor.freq = freq
-reverb_processor.q = q
-reverb_processor.gain = gain
+filter_processor.mode = filter_mode
+filter_processor.freq = freq
+filter_processor.q = q
+filter_processor.gain = gain
 
 panner_processor = engine.make_panner_processor("my_panner", "linear", 0.)
 # the rules: "linear", "balanced", "sin3dB", "sin4p5dB", "sin6dB", "squareRoot3dB", "squareRoot4p5dB"
