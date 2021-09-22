@@ -97,7 +97,10 @@ Then try `DawDreamer`:
     >> import dawdreamer as daw
     >> engine = daw.RenderEngine(44100,512)
 
-## Building wheel
+## Building a Wheel (optional)
+
+Clone [faustlibraries](https://github.com/grame-cncm/faustlibraries/) to `DawDreamer/dawdreamer/faustlibraries`
+
 Inside the root of this DawDreamer repo, [build a wheel](https://packaging.python.org/guides/distributing-packages-using-setuptools/#platform-wheels):
 
 `py -m build --wheel`
