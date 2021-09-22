@@ -103,7 +103,7 @@ Clone [faustlibraries](https://github.com/grame-cncm/faustlibraries/) to `DawDre
 
 Inside the root of this DawDreamer repo, [build a wheel](https://packaging.python.org/guides/distributing-packages-using-setuptools/#platform-wheels):
 
-`py -m build --wheel`
+`py -m build --wheel` on Windows, or on macOS: `python -m build --wheel`.
 
 Then install the wheel:
 
@@ -111,4 +111,8 @@ Then install the wheel:
 
 ## Tests
 
-Go to the `tests` directory and run `pytest .`
+Go to the `tests` directory and run `python -m pytest .`
+
+To get more verbose output, run `python -m pytest -s .`
+
+You can replace `python` with a specific Python version or executable path.
