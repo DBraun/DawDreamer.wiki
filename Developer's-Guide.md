@@ -97,6 +97,15 @@ Then try `DawDreamer`:
     >> import dawdreamer as daw
     >> engine = daw.RenderEngine(44100,512)
 
+## Building wheel
+Inside the root of this DawDreamer repo, [build a wheel](https://packaging.python.org/guides/distributing-packages-using-setuptools/#platform-wheels):
+
+`py -m build --wheel`
+
+Then install the wheel:
+
+`pip install dist/dawdreamer.whl` or something similar.
+
 ## Tests
 
 Go to the `tests` directory and run `pytest .`
