@@ -18,11 +18,12 @@ docker build -t dawdreamer .
   * On macOS install with the standard settings (including the Pylauncher) [Python 3.8.10 (macOS) Universal Installer](https://www.python.org/downloads/release/python-3810/)
 
 ## Environment Variables:
-These are case-sensitive.
+These are case-sensitive and feel free to replace `3.8` with `3.9` for your needs.
 * `PYTHONMAJOR`: 3.8
 * `pythonLocation`:
   * `C:\Python38` on Windows
   * `/Library/Frameworks/Python.framework/Versions/3.8` on macOS
+  * `/usr/local/opt/python@3.8/Frameworks/Python.framework/Versions/3.8` on macOS, if you installed Python with homebrew
 
 ## Build libsamplerate
 
