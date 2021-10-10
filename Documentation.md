@@ -1,4 +1,4 @@
-[API Documentation](https://ccrma.stanford.edu/~braun/dawdreamer)
+[API Documentation](https://dirt.design/DawDreamer)
 
 More examples:
 ```python
@@ -172,5 +172,4 @@ graph = [
 ]
 engine.load_graph(graph)
 engine.render(10.)
-
 ```
