@@ -1,6 +1,6 @@
 ## Linux
 
-To build `DawDreamer` on Linux, refer to the steps inside the `Dockerfile` and or the Github actions.
+To build `DawDreamer` on Linux, refer to the steps inside the `Dockerfile` and or the GitHub actions.
 
 ## Docker
 
@@ -14,16 +14,16 @@ docker build -t dawdreamer .
 
 * [CMake](https://cmake.org/download/)
 * Python
-  * On Windows install [Python 3.8.x Windows x86-64](https://www.python.org/downloads/release/python-3810/) to `C:/Python38`
-  * On macOS install with the standard settings (including the Pylauncher) [Python 3.8.10 (macOS) Universal Installer](https://www.python.org/downloads/release/python-3810/)
+  * On Windows install [Python 3.9.x Windows x86-64](https://www.python.org/downloads/release/python-3912/) to `C:/Python39`
+  * On macOS install with the standard settings (including the Pylauncher) [Python 3.9.12 (macOS) Universal Installer](https://www.python.org/downloads/release/python-3912/)
 
 ## Environment Variables:
-These are case-sensitive and feel free to replace `3.8` with `3.9` for your needs.
-* `PYTHONMAJOR`: 3.8
+These are case-sensitive and feel free to replace `3.9` for your needs.
+* `PYTHONMAJOR`: 3.9
 * `pythonLocation`:
-  * `C:\Python38` on Windows
-  * `/Library/Frameworks/Python.framework/Versions/3.8` on macOS
-  * `/usr/local/opt/python@3.8/Frameworks/Python.framework/Versions/3.8` on macOS, if you installed Python with homebrew
+  * `C:\Python39` on Windows
+  * `/Library/Frameworks/Python.framework/Versions/3.9` on macOS
+  * `/usr/local/opt/python@3.9/Frameworks/Python.framework/Versions/3.9` on macOS, if you installed Python with homebrew
 
 ## Build libsamplerate
 
@@ -65,7 +65,7 @@ You can find a working Linux Makefile, Visual Studio Solution, and Xcode Project
 
 ### Windows
 
-With the Projucer, open `DawDreamer.jucer`. Use it to create a Visual Studio solution and then build in Release mode. Visual Studio might not find Python due to it being related to an environment variable. If so, replace the include paths with absolute paths that don't use environment variables. Otherwise, just run `msbuild Builds/VisualStudio2019/DawDreamer.sln /property:Configuration=Release` in an `x64 Native Tools Command Prompt for VS 2019`. Note the post-build command, which moves the recently built `dawdreamer.dll` to `C:/Python38`. This command should also move `thirdparty/libfaust/win-x64/Release/bin/faust.dll` to this directory.
+With the Projucer, open `DawDreamer.jucer`. Use it to create a Visual Studio solution and then build in Release mode. Visual Studio might not find Python due to it being related to an environment variable. If so, replace the include paths with absolute paths that don't use environment variables. Otherwise, just run `msbuild Builds/VisualStudio2019/DawDreamer.sln /property:Configuration=Release` in an `x64 Native Tools Command Prompt for VS 2019`. Note the post-build command, which moves the recently built `dawdreamer.dll` to `C:/Python39`. This command should also move `thirdparty/libfaust/win-x64/Release/bin/faust.dll` to this directory.
 
 Now you can import dawdreamer:
 
