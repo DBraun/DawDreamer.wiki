@@ -35,7 +35,7 @@ engine = daw.RenderEngine(SAMPLE_RATE, BUFFER_SIZE)
 # Make a processor and give it the name "my_synth", which we must remember later.
 synth = engine.make_plugin_processor("my_synth", SYNTH_PLUGIN)
 
-assert(synth.load_preset(SYNTH_PRESET))
+synth.load_preset(SYNTH_PRESET)
 
 # a list of dictionaries where each dictionary describes a controllable parameter
 print(synth.get_plugin_parameters_description())
@@ -52,7 +52,7 @@ patch = synth.get_patch()
 # The following example assumes you have exactly two parameters.
 synth.set_patch([(0, 0.1352), (1, 0.2346)])
 
-assert(synth.load_midi("C:/path/to/song.mid"))
+synth.load_midi("C:/path/to/song.mid")
 
 # The number of MIDI events in the buffer.
 # note-on and note-off events are counted separately.
