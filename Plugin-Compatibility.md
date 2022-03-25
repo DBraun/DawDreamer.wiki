@@ -9,3 +9,4 @@
 |[TAL-Noisemaker](https://tal-software.com/products/tal-noisemaker)|Synthesizer|macOS|`.vst` |✔️|❔ |❔ 
 |[Halion](https://www.steinberg.net/vst-instruments/halion/)|Synthesizer|Windows|`.dll`|❌ |❔|❔|[#41](https://github.com/DBraun/DawDreamer/issues/41)
 |[Kontakt](https://www.native-instruments.com/en/products/komplete/samplers/kontakt-6/)|Synthesizer|Windows|`.dll` |✔️️|`.nkm`|[#23](https://github.com/DBraun/DawDreamer/issues/23#issuecomment-783549253)  |
+|[Addictive Drums 2](https://www.xlnaudio.com/products/addictive_drums_2)|Synthesizer|❔|❔ |❌|❔|❔|[#67](https://github.com/DBraun/DawDreamer/issues/67)  |
