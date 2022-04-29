@@ -31,18 +31,16 @@ These are case-sensitive and feel free to replace `3.9` for your needs.
   * `/Library/Frameworks/Python.framework/Versions/3.9` on macOS
   * `/usr/local/opt/python@3.9/Frameworks/Python.framework/Versions/3.9` on macOS, if you installed Python with homebrew
 
-## Install Faust
+## Install Faust Libraries
 
-### Linux
-Faust on Linux relies on the Ubuntu package service, so if you used the Dockerfile, no extra steps are necessary. For Windows and macOS, Faust features depend on precompiled libraries in `thirdparty/libfaust`. If you'd like to compile these yourself, please follow the instructions for [TD-FAUST](https://github.com/DBraun/TD-Faust/) (Downloading TouchDesigner is not necessary).
+In order to make a Python wheel later, you need to clone [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to the `dawdreamer/faustlibraries` directory of the repo. If you don't want to make and install a wheel (for instance you only want to create `dawdreamer.so` or `dawdreamer.pyd`), then you don't need to clone Faust Libraries. Instead it's sufficient to follow the steps below for each platform. (If you are making wheels you do not need to do these steps.)
 
-### Windows
+* macOS / Linux: Download [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to `/usr/local/share/faust` or `/usr/share/faust`. Example file path: `/usr/local/share/faust/stdfaust.lib`
+* Windows:  Download [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to `C:/share/faust`. The reason is that we're using `C:/Python39/python.exe`, so the sibling directory would be `C:/share/faust`. Example file path: `C:/Python39/share/faust/stdfaust.lib`
 
-Run the latest `win64.exe` installer from FAUST's [releases](https://github.com/grame-cncm/faust/releases). After installing, copy `C:/Program Files/Faust/share/faust` to `C:/share/faust`. The reason is that we're using `C:/Python39/python.exe`, so the sibling directory would be `C:/share/faust`.
+## Install Libfaust
 
-### macOS
-
-Open the latest `.dmg` installer from FAUST's [releases](https://github.com/grame-cncm/faust/releases). Copy `Faust-2.X.X/share/faust/` to either `/usr/local/share/faust` or `/usr/share/faust`.
+Faust depends on precompiled libraries in `thirdparty/libfaust`. If you'd like to compile these yourself, please follow the instructions for [TD-FAUST](https://github.com/DBraun/TD-Faust/) (Downloading TouchDesigner is not necessary).
 
 ## Build libsamplerate
 
@@ -80,8 +78,6 @@ In order to build in Debug, you must unzip `thirdparty/libfaust/win-x64/Debug/bi
 On macOS, you can run `build_macos.sh` with a few modifications if you read its comments. Note that it will move the `dawdreamer.so` and `libfaust.2.dylib` to the `tests` folder so that you can run the tests there without building and installing a wheel.
 
 ## Building a Wheel (optional)
-
-Clone [faustlibraries](https://github.com/grame-cncm/faustlibraries/) to `DawDreamer/dawdreamer/faustlibraries`
 
 Inside the root of this DawDreamer repo, [build a wheel](https://packaging.python.org/guides/distributing-packages-using-setuptools/#platform-wheels):
 
