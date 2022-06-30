@@ -109,3 +109,18 @@ ambisonics_encoder = engine.make_plugin_processor("amb_encoder", "C:/path/to/amb
 assert ambisonics_encoder.can_set_bus(1, 9)
 ambisonics_encoder.set_bus(1, 9)
 ```
+
+Some plugins can take more than one input. For example, a sidechain processor plugin can reduce the volume of the first input according to the second input's volume.
+```python
+sidechain_processor = engine.make_plugin_processor("sidechain_compressor", "path/to/sidechain.dll")
+
+vocals = engine.make_playback_processor("vocals", load_audio_file("vocals.wav"))
+piano = engine.make_playback_processor("piano", load_audio_file("piano.wav"))
+
+graph = [
+  (vocals, []),
+  (piano, []),
+  (sidechain_processor, ["vocals", "piano"])
+]
+engine.load_graph(graph)
+```
