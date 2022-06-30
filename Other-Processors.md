@@ -41,6 +41,10 @@ engine.render(5.)
 filtered_guitar = faust_effect.get_audio()
 # Or get audio according to the processor's unique name
 filtered_guitar = engine.get_audio("faust")
+
+# You can set playback data in between rendering.
+vocals.set_data(load_audio_file("other_vocals.wav"))
+
 ```
 
 # Filter Processor
