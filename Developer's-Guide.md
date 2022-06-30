@@ -1,6 +1,6 @@
 ## Linux
 
-To build `DawDreamer` on Linux, refer to the steps inside the `Dockerfile` and or the GitHub actions.
+To build `DawDreamer` on Linux, refer to the steps inside the [`Dockerfile`](https://github.com/DBraun/DawDreamer/blob/main/Dockerfile) and or the [GitHub actions](https://github.com/DBraun/DawDreamer/blob/main/.github/workflows).
 
 ## Docker
 
@@ -33,7 +33,7 @@ These are case-sensitive and feel free to replace `3.9` for your needs.
 
 ## Install Faust Libraries
 
-In order to make a Python wheel later, you need to clone [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to the `dawdreamer/faustlibraries` directory of the repo. If you don't want to make and install a wheel (for instance you only want to create `dawdreamer.so` or `dawdreamer.pyd`), then you don't need to clone Faust Libraries. Instead it's sufficient to follow the steps below for each platform. (If you are making wheels you do not need to do these steps.)
+You need to clone [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to the `dawdreamer/faustlibraries` directory of the repo.
 
 * macOS / Linux: Download [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to `/usr/local/share/faust` or `/usr/share/faust`. Example file path: `/usr/local/share/faust/stdfaust.lib`
 * Windows:  Download [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to `C:/share/faust`. The reason is that we're using `C:/Python39/python.exe`, so the sibling directory would be `C:/share/faust`. Example file path: `C:/Python39/share/faust/stdfaust.lib`
@@ -44,23 +44,10 @@ Faust depends on precompiled libraries in `thirdparty/libfaust`. If you'd like t
 
 ## Build libsamplerate
 
-### Windows
-
 ```bash
 cd thirdparty/libsamplerate
-mkdir build_release
 cmake -DCMAKE_BUILD_TYPE=Release -Bbuild_release
-cd build_release
-msbuild libsamplerate.sln /property:Configuration=Release
-```
-
-### macOS
-
-```bash
-cd thirdparty/libsamplerate
-mkdir build_release
-cmake -DCMAKE_BUILD_TYPE=Release -Bbuild_release
-make --directory=build_release
+cmake --build build_release --config Release
 ```
 
 ## Building DawDreamer
