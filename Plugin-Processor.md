@@ -98,7 +98,15 @@ all_automation = synth.get_automation()  # a dictionary of all parameters at aud
 # After rendering, you can save to MIDI with absolute times, in case the BPM affected it.
 synth.save_midi("my_midi_output.mid")
 
-engine.render(DURATION)  # Render audio again!
+# Even after a render, we can still modify our processors and re-render the graph.
+# All of our MIDI is still loaded.
+synth.load_preset("C:/path/to/other_preset.fxp")
+engine.render(DURATION)
+
+synth.clear_midi()
+synth.add_midi_note(65, 100, 1, .5, beats=True)
+
+# continue rendering...
 ```
 
 # Multi-channel busses
