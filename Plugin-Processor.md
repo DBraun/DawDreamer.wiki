@@ -47,14 +47,17 @@ print(synth.get_parameter_name(1)) # For Serum, returns "A Pan" (oscillator A's 
 # Note that Plugin Processor parameters are between [0, 1], even "discrete" parameters.
 # We can simply set a constant value.
 synth.set_parameter(1, 0.1234)
-# The Plugin Processor can set automation with data at audio rate
-synth.set_automation(1, 0.5+.5*make_sine(.5, DURATION)) # 0.5 Hz sine wave remapped to [0, 1]
+# The Plugin Processor can set automation with data at audio rate.
+num_seconds = 10
+synth.set_automation(1, 0.5+.5*make_sine(.5, num_seconds)) # 0.5 Hz sine wave remapped to [0, 1]
 
 # It's also possible to set automation in alignment with the tempo.
 # Let's make a numpy array whose "sample rate" is PPQN. Suppose PPQN is 960.
 # Each 960 values in the array correspond to a quarter note of time progressing.
 # Let's make a parameter alternate between 0.25 and 0.75 four times per beat.
-automation = make_sine(4, DURATION, sr=PPQN)
+# Here, the second argument to `make_sine` actually represents a number of beats.
+num_beats = 20
+automation = make_sine(4, num_beats, sr=PPQN)
 automation = 0.25+.5*(automation > 0).astype(np.float32)
 synth.set_automation(1, automation, ppqn=PPQN)
 
@@ -85,7 +88,8 @@ graph = [
 ]
 
 engine.load_graph(graph)
-engine.render(DURATION)  # Render DURATION seconds of audio.
+engine.render(5)  # Render 5 seconds of audio.
+# engine.render(5, beats=True)  # Render 5 beats of audio.
 
 # You can modify processors without recreating the graph.
 synth.load("C:/path/to/other_preset.fxp")
