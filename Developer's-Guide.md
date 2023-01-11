@@ -1,3 +1,7 @@
+## Getting started
+
+Clone this repo and update submodules: `git submodule update --init --recursive`
+
 ## Linux
 
 To build `DawDreamer` on Linux, refer to the steps inside the [`Dockerfile`](https://github.com/DBraun/DawDreamer/blob/main/Dockerfile) and or the [GitHub actions](https://github.com/DBraun/DawDreamer/blob/main/.github/workflows).
@@ -33,7 +37,7 @@ These are case-sensitive and feel free to replace `3.9` for your needs.
 
 ## Install Faust Libraries
 
-You need to clone [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to the `dawdreamer/faustlibraries` directory of the repo.
+The [Faust Libraries](https://github.com/grame-cncm/faustlibraries) should already be in the `dawdreamer/faustlibraries` directory of this repo. If you aren't going to create a wheel, you need to copy the Faust Libraries to a specific location:
 
 * macOS / Linux: Download [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to `/usr/local/share/faust` or `/usr/share/faust`. Example file path: `/usr/local/share/faust/stdfaust.lib`
 * Windows:  Download [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to `C:/share/faust`. The reason is that we're using `C:/Python39/python.exe`, so the sibling directory would be `C:/share/faust`. Example file path: `C:/Python39/share/faust/stdfaust.lib`
@@ -56,7 +60,7 @@ You can find a working Linux Makefile, Visual Studio Solution, and Xcode Project
 
 ### Windows
 
-Open `Builds/VisualStudio2019/DawDreamer.sln` and build in Release mode. Note the post-build command, which moves the recently built `dawdreamer.dll` to `C:/Python39`. This command should also move `thirdparty/libfaust/win-x64/Release/bin/faust.dll` to this directory.
+In an x64 Native Tools Command Prompt for Visual Studio, run `msbuild Builds/VisualStudio2019/DawDreamer.sln /property:Configuration=Release`. This will automatically use a post-build command which moves the recently built `dawdreamer.dll` to `C:/Python39`. This command should also move `thirdparty/libfaust/win-x64/Release/bin/faust.dll` to this directory.
 
 In order to build in Debug, you must unzip `thirdparty/libfaust/win-x64/Debug/bin/faust.zip` into `faust.dll` in the same folder. You'd also have to compile libsamplerate similarly, replacing `debug` in the instructions with `release`.
 
@@ -68,7 +72,7 @@ On macOS, you can run `build_macos.sh` with a few modifications if you read its 
 
 Inside the root of this DawDreamer repo, [build a wheel](https://packaging.python.org/guides/distributing-packages-using-setuptools/#platform-wheels):
 
-`py -m build --wheel` on Windows, or on macOS: `python -m build --wheel`.
+`py -m build --wheel`
 
 Then install the wheel:
 
@@ -76,4 +80,4 @@ Then install the wheel:
 
 ## Tests (not optional 😉)
 
-Go to the `tests` directory and follow the instructions.
+Go to the [`tests`](https://github.com/DBraun/DawDreamer/tree/main/tests) directory and follow the instructions.
