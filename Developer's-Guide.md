@@ -42,9 +42,9 @@ The [Faust Libraries](https://github.com/grame-cncm/faustlibraries) should alrea
 * macOS / Linux: Download [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to `/usr/local/share/faust` or `/usr/share/faust`. Example file path: `/usr/local/share/faust/stdfaust.lib`
 * Windows:  Download [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to `C:/share/faust`. The reason is that we're using `C:/Python39/python.exe`, so the sibling directory would be `C:/share/faust`. Example file path: `C:/Python39/share/faust/stdfaust.lib`
 
-## Install Libfaust
+## Install Libfaust (optional)
 
-Faust depends on precompiled libraries in `thirdparty/libfaust`. If you'd like to compile these yourself, please follow the instructions for [TD-FAUST](https://github.com/DBraun/TD-Faust/) (Downloading TouchDesigner is not necessary).
+Faust depends on precompiled libraries which are already in `thirdparty/libfaust`. Although not necessary, if you'd like to compile these yourself, please follow the instructions for [TD-Faust](https://github.com/DBraun/TD-Faust/) (Downloading TouchDesigner is not necessary).
 
 ## Build libsamplerate
 
