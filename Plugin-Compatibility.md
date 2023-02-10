@@ -15,11 +15,13 @@
 |[Addictive Drums 2](https://www.xlnaudio.com/products/addictive_drums_2)|Synthesizer|❔|❔ |❌|❔|❔|[#67](https://github.com/DBraun/DawDreamer/issues/67)
 |[Dexed](https://asb2m10.github.io/dexed/)|Synthesizer|Windows|`.dll`|✔️ |❔|❔|
 |[Dexed](https://asb2m10.github.io/dexed/)|Synthesizer|macOS|`.vst3`|✔️ |❔|❔|
+|[Diva](https://u-he.com/products/diva/)|Synthesizer|Linux|`.so`|✔️ |❔|❔| [#120](https://github.com/DBraun/DawDreamer/issues/120#issuecomment-1424223753)
 |[Halion](https://www.steinberg.net/vst-instruments/halion/)|Synthesizer|Windows|`.dll`|❌ |❔|❔|[#41](https://github.com/DBraun/DawDreamer/issues/41)
 |[Helm](https://tytel.org/helm/)|Synthesizer|macOS|`.vst3`,`.vst`,`.component`|❌ |❔|❔|
 |[Kontakt](https://www.native-instruments.com/en/products/komplete/samplers/kontakt-6/)|Synthesizer|Windows|`.dll` |✔️️|`.nkm`|❔|[#23](https://github.com/DBraun/DawDreamer/issues/23#issuecomment-783549253)  |
 |[LABS - Spitfire](https://labs.spitfireaudio.com/)|Synthesizer|macOS|`.vst`,`.vst3` |✔️️|❔|❔|[#78 (might need to `time.sleep(1)`)](https://github.com/DBraun/DawDreamer/issues/78)  |
 |[LABS - Spitfire](https://labs.spitfireaudio.com/)|Synthesizer|Windows|`.dll` |✔️️|❔|❔|[#23](https://github.com/DBraun/DawDreamer/issues/86)  |
+|[Repro](https://u-he.com/products/repro/)|Synthesizer|Linux|`.so`|✔️ |❔|❔| [#120](https://github.com/DBraun/DawDreamer/issues/120#issuecomment-1424223753)
 |[Serum](https://xferrecords.com/products/serum/)|Synthesizer|Windows|`.dll`|✔️|`.fxp`|✔||
 |[Sylenth1](https://www.lennardigital.com/sylenth1/)|Synthesizer|Windows|`.dll`|✔️|`.fxp`|✔||
 |[TAL-Noisemaker](https://tal-software.com/products/tal-noisemaker)|Synthesizer|Windows|`.vst3`,`.dll` |✔️|❔ |❔ 
