@@ -13,7 +13,8 @@
 |[Valhalla Freq Echo](https://valhalladsp.com/shop/delay/valhalla-freq-echo/)|Effect|macOS|`.component`|✔️|❔ |❔||
 |[Valhalla Freq Echo](https://valhalladsp.com/shop/delay/valhalla-freq-echo/)|Effect|macOS|`.vst`,`.vst3`|❌|❔|❔|Usually outputs NaN
 |[Addictive Drums 2](https://www.xlnaudio.com/products/addictive_drums_2)|Synthesizer|❔|❔ |❌|❔|❔|[#67](https://github.com/DBraun/DawDreamer/issues/67)
-|[Dexed](https://asb2m10.github.io/dexed/)|Synthesizer|Windows|`.dll`|✔️ |❔|❔|
+|[Dexed 0.9.4](https://asb2m10.github.io/dexed/)|Synthesizer|Windows|`.dll`|✔️ |❔|❔|
+|[Dexed 0.9.6](https://asb2m10.github.io/dexed/)|Synthesizer|Windows|`.vst3`|❌ |❔|❔|[#149](https://github.com/DBraun/DawDreamer/issues/149)
 |[Dexed](https://asb2m10.github.io/dexed/)|Synthesizer|macOS|`.vst3`|✔️ |❔|❔|
 |[Diva](https://u-he.com/products/diva/)|Synthesizer|Linux|`.so`|✔️ |❔|❔| [#120](https://github.com/DBraun/DawDreamer/issues/120#issuecomment-1424223753)
 |[Halion](https://www.steinberg.net/vst-instruments/halion/)|Synthesizer|Windows|`.dll`|❌ |❔|❔|[#41](https://github.com/DBraun/DawDreamer/issues/41)
