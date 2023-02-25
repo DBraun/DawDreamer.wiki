@@ -4,7 +4,16 @@ Clone this repo and update submodules: `git submodule update --init --recursive`
 
 ## Linux
 
-To build `DawDreamer` on Linux, refer to the steps inside the [`Dockerfile`](https://github.com/DBraun/DawDreamer/blob/main/Dockerfile) and or the [GitHub actions](https://github.com/DBraun/DawDreamer/blob/main/.github/workflows).
+If you don't already have python3 installed, do
+
+`apt-get install -yq --no-install-recommends python3 python3.10-dev`
+Then set these environment variables, confirming that they make sense for your system.
+```bash
+export PYTHONLIBPATH=/usr/lib/python3.10
+export PYTHONINCLUDEPATH=/usr/include/python3.10
+```
+
+Then look at the content of the script `build_linux.sh` and confirm it makes sense for your operating system. Then run `sh build_linux.sh`. When it finishes, you can proceed to the section "Building a Wheel".
 
 ## Docker
 
@@ -37,7 +46,7 @@ These are case-sensitive and feel free to replace `3.9` for your needs.
 
 ## Install Faust Libraries
 
-The [Faust Libraries](https://github.com/grame-cncm/faustlibraries) should already be in the `dawdreamer/faustlibraries` directory of this repo. If you aren't going to create a wheel, you need to copy the Faust Libraries to a specific location:
+The [Faust Libraries](https://github.com/grame-cncm/faustlibraries) should already be in the `dawdreamer/faustlibraries` directory of this repo. If you *aren't* going to create a wheel, you need to copy the Faust Libraries to a specific location:
 
 * macOS / Linux: Download [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to `/usr/local/share/faust` or `/usr/share/faust`. Example file path: `/usr/local/share/faust/stdfaust.lib`
 * Windows:  Download [Faust Libraries](https://github.com/grame-cncm/faustlibraries) to `C:/share/faust`. The reason is that we're using `C:/Python39/python.exe`, so the sibling directory would be `C:/share/faust`. Example file path: `C:/Python39/share/faust/stdfaust.lib`
@@ -68,16 +77,22 @@ In order to build in Debug, you must unzip `thirdparty/libfaust/win-x64/Debug/bi
 
 On macOS, you can run `build_macos.sh` with a few modifications if you read its comments. Note that it will move the `dawdreamer.so` and `libfaust.2.dylib` to the `tests` folder so that you can run the tests there without building and installing a wheel.
 
-## Building a Wheel (optional)
+## Building a Wheel
 
 Inside the root of this DawDreamer repo, [build a wheel](https://packaging.python.org/guides/distributing-packages-using-setuptools/#platform-wheels):
 
-`py -m build --wheel`
+Install the `build` and `wheel` modules:
+
+`pip install build wheel`
+
+Build the wheel:
+
+`python -m build --wheel`
 
 Then install the wheel:
 
 `pip install dist/dawdreamer.whl` with the correct file path to the wheel.
 
-## Tests (not optional 😉)
+## Tests
 
 Go to the [`tests`](https://github.com/DBraun/DawDreamer/tree/main/tests) directory and follow the instructions.
