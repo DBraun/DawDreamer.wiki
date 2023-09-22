@@ -97,23 +97,24 @@ In an x64 Native Tools Command Prompt for Visual Studio 2022, run `msbuild Build
 
 #### MacOS
 
-On macOS, you can run `build_macos.sh` with a few modifications if you read its comments. Note that it will move the `dawdreamer.so` to the `tests` folder so that you can run the tests there without building and installing a wheel.
+On macOS, you can run `build_macos.sh`. Note that it will move the `dawdreamer.so` to the `tests` folder so that you can run the tests there without building and installing a wheel.
 
 ## Building a Wheel
 
-Inside the root of this DawDreamer repo, [build a wheel](https://packaging.python.org/guides/distributing-packages-using-setuptools/#platform-wheels):
+> On macOS you should define your architecture type such as
+`export ARCHS=x86_64` or `export ARCHS=arm64`
 
-Install the `build` and `wheel` modules:
+We will build a wheel inside the root of this DawDreamer repo. Start by installing the `build` and `wheel` modules:
 
-`pip install build wheel`
+`python -m pip install build wheel`
 
-Build the wheel:
+Then build the wheel:
 
 `python -m build --wheel`
 
 Then install the wheel:
 
-`pip install dist/dawdreamer.whl` with the correct file path to the wheel.
+`python -m pip install dist/dawdreamer.whl` with the correct file path to the wheel.
 
 ## Tests
 
