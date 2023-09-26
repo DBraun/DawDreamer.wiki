@@ -97,6 +97,8 @@ In an x64 Native Tools Command Prompt for Visual Studio 2022, run `msbuild Build
 
 #### MacOS
 
+On macOS, Xcode 15 will not work. You should have Xcode 14 installed.
+
 On macOS, you can run `build_macos.sh`. Note that it will move the `dawdreamer.so` to the `tests` folder so that you can run the tests there without building and installing a wheel.
 
 ## Building a Wheel
