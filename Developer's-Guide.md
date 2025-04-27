@@ -2,7 +2,7 @@
 
 Clone this repo and update submodules: `git submodule update --init --recursive`
 
-Then go to `thirdparty/libfaust`. On macOS/Linux, run `sh download_libfaust.sh`, and on Windows run `call download_libfaust.bat`.
+Then go to `thirdparty/libfaust` and run `python download_libfaust.py`.
 
 ## Linux
 
@@ -93,7 +93,13 @@ You can find a working Linux Makefile, Visual Studio Solution, and Xcode Project
 
 #### Windows
 
-In an x64 Native Tools Command Prompt for Visual Studio 2022, run `msbuild Builds/VisualStudio2022/DawDreamer.sln /property:Configuration=Release`. This will automatically use a post-build command which moves the recently built `dawdreamer.dll` to `C:/Python311/dawdreamer.pyd`.
+In an x64 Native Tools Command Prompt for Visual Studio 2022, run
+
+```bash
+msbuild Builds/VisualStudio2022/DawDreamer.sln /property:Configuration=Release
+```
+
+This will automatically use a post-build command which moves the recently built `dawdreamer.dll` to `C:/Python311/dawdreamer.pyd`. If you will later build a wheel, you will want to **remove** this `dawdreamer.pyd` after building the wheel. Then when you install the wheel, the locally installed wheel from site-packages will be used instead of  `C:/Python311/dawdreamer.pyd`.
 
 #### MacOS
 
